@@ -102,7 +102,7 @@ And 10x130ohm at 385mA (P_each ≈ 0.19W) (representing worst case):
 Linear regulators are much better at smoothing out the input ripple compared to buck converters
 Buck converter output:
 
-<img src="https://github.com/user-attachments/assets/6120c8e3-c27d-4102-a6a5-c8e6f1117e4a" alt="image" style="width: 500px; max-width: 100%; height: auto;"/>
+<img src="https://github.com/user-attachments/assets/6120c8e3-c27d-4102-a6a5-c8e6f1117e4a" alt="image" style="width: 600px; height: auto;" "/>
 
 ## Buck converter + linear regulator
 
@@ -110,7 +110,13 @@ What if we combined the buck converter's efficiency with the linear regulator's 
 <img src="https://github.com/user-attachments/assets/12910e4a-6980-41ad-88ce-62b0d084e66c" alt="image" style="width: 600px; height: auto;" />
 
 <img src="https://github.com/user-attachments/assets/9f8f591e-9578-4796-a730-bdf572e6653a" alt="image" style="width: 200px; height: auto;"   />
-
+<table width="100%">
+  <tr>
+    <td width="50%">
+      <img src="https://github.com/user-attachments/assets/ea9611db-22e7-4e95-bc4a-7e4ff0fad748" alt="image" />
+    </td>
+  </tr>
+</table>
 Here, we can see a much smoother response from just the buck, as shown above
 
 
