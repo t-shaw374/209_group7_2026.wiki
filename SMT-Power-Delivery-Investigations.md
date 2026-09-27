@@ -102,14 +102,14 @@ And 10x130ohm at 385mA (P_each ≈ 0.19W) (representing worst case):
 Linear regulators are much better at smoothing out the input ripple compared to buck converters
 Buck converter output:
 
-<img width="1571" height="1053" alt="image" src="https://github.com/user-attachments/assets/6120c8e3-c27d-4102-a6a5-c8e6f1117e4a" />
+<img src="https://github.com/user-attachments/assets/6120c8e3-c27d-4102-a6a5-c8e6f1117e4a" alt="image" style="width: 700px; height: auto;"  />
 
 ## Buck converter + linear regulator
 
 What if we combined the buck converter's efficiency with the linear regulator's ripple removal? Step down the rectified input to slightly above the linear regulators required Vin for 5V out, then use the smooth output of the linear regulator.
 <img src="https://github.com/user-attachments/assets/12910e4a-6980-41ad-88ce-62b0d084e66c" alt="image" style="width: 700px; height: auto;" />
 
-<img width="457" height="987" alt="image" src="https://github.com/user-attachments/assets/9f8f591e-9578-4796-a730-bdf572e6653a" />
+<img src="https://github.com/user-attachments/assets/9f8f591e-9578-4796-a730-bdf572e6653a" alt="image" style="width: 300px; height: auto;"   />
 
 Here, we can see a much smoother response from just the buck, as shown above
 
