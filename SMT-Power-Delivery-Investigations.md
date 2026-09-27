@@ -80,3 +80,37 @@ Dropping ~16V at 366mA could cause voltage dips on the rail. This is fine for me
 ### Conclusion
 
 A linear regulator only reaches ~24–29% efficiency here, dissipating most of the input power as heat and requiring a heatsink for the resulting ~1–6W. **Consider a buck converter.**
+
+## Buck converter + voltage divider
+
+Next, we considered using a buck converter to handle most of the heavy lifting to reach 5V, then using a voltage divider to get the 3.3V rail.
+
+### Efficiency
+This would be the biggest advantage for the buck converter over the linear regulator. 
+
+From datasheet:
+<img width="415" height="302" alt="image" src="https://github.com/user-attachments/assets/cb5b1262-c7d9-4603-9c63-62b01accab59" />
+
+our input voltage of 17->21V sits around 82% at 3A load.
+Testing this on breadboard with 2x130ohm at 77mA (P_each ≈ 0.19W) (representing typical load):
+
+And 10x130ohm at 385mA (P_each ≈ 0.19W) (representing worst case):
+
+### Ripple
+
+Linear regulators are much better at smoothing out the input ripple compared to buck converters
+Buck converter output:
+<img width="2880" height="2160" alt="image" src="https://github.com/user-attachments/assets/ea9611db-22e7-4e95-bc4a-7e4ff0fad748" />
+
+## Buck converter + linear regulator
+
+What if we combined the buck converter's efficiency with the linear regulator's ripple removal? Step down the rectified input to slightly above the linear regulators required Vin for 5V out, then use the smooth output of the linear regulator.
+
+<img width="2880" height="2160" alt="image" src="https://github.com/user-attachments/assets/3dcb4753-c823-4dac-bcdc-7675e9933e44" />
+
+<img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/30a3bc88-237b-449e-b731-45d7da1c22d9" />
+
+Here we can see a much smoother response from just the buck as shown above
+
+
+
