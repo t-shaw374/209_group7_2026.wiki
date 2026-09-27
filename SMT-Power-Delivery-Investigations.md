@@ -1,5 +1,5 @@
 # SMT POWER DELIVERY INVESTIGATIONS
-
+-Thomas Shaw
 ## Overview
 
 **Purpose:** Power the MCU, displays, signal conditioning circuitry, and wireless module from an AC source.
