@@ -3,6 +3,13 @@
 
 ## Overview
 
-We want to display the voltage and current across the load on a screen.
+**Purpose:** To display the voltage and current across the load visually using graphs on a screen.
 
-Need: data points
+Need to display:
+* title
+* data points
+* lines connecting data points
+* axis
+* peak value
+* RMS value
+* period
