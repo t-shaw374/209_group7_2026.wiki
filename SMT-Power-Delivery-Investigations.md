@@ -1,6 +1,7 @@
 # SMT POWER DELIVERY INVESTIGATIONS
 
 ## Overview
+
 Purpose: Need to power the MCU, displays, signal conditioning circuitry, and wireless module from an AC source.
 Input: between 12.6->15.4Vrms 500Hz AC
 Output: stable 5V and 3.3V rail
