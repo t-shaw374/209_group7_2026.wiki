@@ -110,7 +110,7 @@ What if we combined the buck converter's efficiency with the linear regulator's 
 
 <img width="2160" height="2880" alt="image" src="https://github.com/user-attachments/assets/30a3bc88-237b-449e-b731-45d7da1c22d9" />
 
-Here we can see a much smoother response from just the buck as shown above
+Here, we can see a much smoother response from just the buck, as shown above
 
 
 
