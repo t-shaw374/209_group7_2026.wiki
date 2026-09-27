@@ -89,9 +89,10 @@ Next, we considered using a buck converter to handle most of the heavy lifting t
 This would be the biggest advantage for the buck converter over the linear regulator. 
 
 From datasheet:
+
 <img width="415" height="302" alt="image" src="https://github.com/user-attachments/assets/cb5b1262-c7d9-4603-9c63-62b01accab59" />
 
-our input voltage of 17->21V sits around 82% at 3A load.
+Our input voltage of 17->21V sits around 82% at 3A load.
 Testing this on breadboard with 2x130ohm at 77mA (P_each ≈ 0.19W) (representing typical load):
 
 And 10x130ohm at 385mA (P_each ≈ 0.19W) (representing worst case):
@@ -100,6 +101,7 @@ And 10x130ohm at 385mA (P_each ≈ 0.19W) (representing worst case):
 
 Linear regulators are much better at smoothing out the input ripple compared to buck converters
 Buck converter output:
+
 <img width="2880" height="2160" alt="image" src="https://github.com/user-attachments/assets/ea9611db-22e7-4e95-bc4a-7e4ff0fad748" />
 
 ## Buck converter + linear regulator
