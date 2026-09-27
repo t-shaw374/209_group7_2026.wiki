@@ -110,7 +110,16 @@ What if we combined the buck converter's efficiency with the linear regulator's 
 
 <img src="https://github.com/user-attachments/assets/12910e4a-6980-41ad-88ce-62b0d084e66c" alt="image" width="600" />
 
-Here, we can see a much smoother response from just the buck, as shown above
+Here, we can see a much smoother response from the buck alone, as shown above.
+
+## Extra changes
+
+Adding a bulk capacitor right before the 5V pin on the ESP32 should help with the high current draw pulling down the 5V rail.
+Keeping the 3.3V line separate should help with any dips on the 5V line, not affecting Aref and offset voltage.
+
+## Conclusion
+
+We have decided to use a half rectifier followed by a buck converter down to 7V (required for 5V out of the linear reg). Into 2 linear regulators, one for 5V and one for 3.3V.
 
 
 
