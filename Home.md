@@ -2,9 +2,19 @@
 
 # ELECTENG 209 Template Wiki
 
-This template wiki is provided for you to use and adapt to document your ELECTENG/COMPSYS 209 project.
+Welcome to the Wiki for Team07's EE209 project.
 
-You may also choose to use:
+## Members:
+Thomas Shaw
+
+Thomas Ayers
+
+Felix Mead
+
+Jacob Wrack
+
+
+## Other pages
 | GitHub Feature                                                          | Potential Application                                                                                                        |
 | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | [**Projects**](https://github.com/orgs/uoa-ece209/projects/3?pane=info) | To get a big-picture view of all the tasks within your project, and their statuses.                                          |
