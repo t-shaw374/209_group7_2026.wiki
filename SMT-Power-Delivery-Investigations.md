@@ -107,16 +107,9 @@ Buck converter output:
 ## Buck converter + linear regulator
 
 What if we combined the buck converter's efficiency with the linear regulator's ripple removal? Step down the rectified input to slightly above the linear regulators required Vin for 5V out, then use the smooth output of the linear regulator.
-<img src="https://github.com/user-attachments/assets/12910e4a-6980-41ad-88ce-62b0d084e66c" alt="image" style="width: 600px; height: auto;" />
+<img src="https://github.com/user-attachments/assets/12910e4a-6980-41ad-88ce-62b0d084e66c" alt="image" width="200" />
 
 <img src="https://github.com/user-attachments/assets/9f8f591e-9578-4796-a730-bdf572e6653a" alt="image" style="width: 200px; height: auto;"   />
-<table width="100%">
-  <tr>
-    <td width="50%">
-      <img src="https://github.com/user-attachments/assets/ea9611db-22e7-4e95-bc4a-7e4ff0fad748" alt="image" />
-    </td>
-  </tr>
-</table>
 Here, we can see a much smoother response from just the buck, as shown above
 
 
