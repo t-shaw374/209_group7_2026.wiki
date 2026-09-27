@@ -37,7 +37,7 @@
 
 Want to keep 3.3V as stable as possible, since it will directly affect measurements.
 
-## Initial Plan
+## Initial: Linear regulators only
 
 One regulator for 5V, one for 3.3V rail.
 
