@@ -10,6 +10,9 @@
 | R1 | 1kΩ | 1kΩ |
 | R5 | 4.7kΩ | 4.7kΩ |
 | L1 | 47uH | ?? |
+
+
+| Item Name (Altium) | Theoretical value | Portable multimeter reading (inaccurate) |
 |---|---|---|
 
 
