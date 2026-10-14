@@ -18,6 +18,7 @@
 
 
 | Item Name (Altium) | Theoretical value | Portable multimeter reading (inaccurate) |
+|---|---|---|
 | C19,C20,C34,C35 | 47uF | 52.2,51.6,52.4,52.8 (uF) |
 
 
@@ -25,6 +26,7 @@
 
 
 | Item Name (Altium) | Theoretical value | Portable multimeter reading (inaccurate) |
+|---|---|---|
 | --- | 100nF | 95.4,96.4,97.2,95.1... (nF) |
 | --- | 1kΩ | 9.99,9.99 (kΩ) |
 
