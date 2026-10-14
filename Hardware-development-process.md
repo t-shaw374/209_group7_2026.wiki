@@ -1,3 +1,5 @@
+# Values tested before soldering
+
 ### 7V from buck
 
 | Item Name (Altium) | Theoretical value | Portable multimeter reading (inaccurate) |
