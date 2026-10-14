@@ -1,3 +1,5 @@
+### 7V from buck
+
 | Item Name (Altium) | Theoretical value | Portable multimeter reading (inaccurate) |
 |---|---|---|
 | CR1 | Vf=<1.1V, Vr=0V | Vf=0.59V, Vr=0V |
@@ -10,6 +12,9 @@
 | R1 | 1kΩ | 1kΩ |
 | R5 | 4.7kΩ | 4.7kΩ |
 | L1 | 47uH | ?? |
+
+
+### 5V, 3.3V lines
 
 
 | Item Name (Altium) | Theoretical value | Portable multimeter reading (inaccurate) |
