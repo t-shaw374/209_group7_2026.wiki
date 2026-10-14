@@ -25,6 +25,6 @@
 
 
 | Item Name (Altium) | Theoretical value | Portable multimeter reading (inaccurate) |
-|  | 100nF | 95.4,96.4,97.2,95.1... (nF) |
-|  | 1kΩ | 9.99,9.99 (kΩ) |
+| --- | 100nF | 95.4,96.4,97.2,95.1... (nF) |
+| --- | 1kΩ | 9.99,9.99 (kΩ) |
 
