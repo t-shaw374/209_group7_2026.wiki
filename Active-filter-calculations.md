@@ -3,7 +3,7 @@
 **Purpose:** Subtract the two input signals (Vvs and Vis), apply gain, and low-pass filter the result before measurement. Find the frequency response (Bode plot) and choose component values.
 
 - **Input:** 500 Hz source signals, Vis (inverting) and Vvs (non-inverting)
-- **Output:** filtered difference signal, offset by the 2.1 V reference
+- **Output:** filtered difference signal, offset by the 1.65 V reference
 - **Supply:** 5 V and GND (U5B)
 
 ## Circuit
@@ -15,7 +15,7 @@
 | Vvs | Signal input, through R22 to the non-inverting input |
 | R19 \|\| C14 | Feedback from output to inverting input |
 | R23, C16 | Divider and filter at the non-inverting input |
-| Vref | 2.1 V reference at the bottom of R23 |
+| Vref | 1.65 V reference at the bottom of R23 |
 | D7, D9 | Input clamp diodes |
 
 **Assumptions**
@@ -162,3 +162,133 @@ fc = 1 / (2*pi*R19*C14)
 | f << fc | flat at 20*log10(R19/R20) dB | about 0 deg |
 | f = fc | 3 dB below passband | -45 deg |
 | f >> fc | falls at -20 dB/decade | tends to -90 deg |
+
+## Choosing component values
+
+### Target cutoff frequency
+
+Cutoff placed 1.5 decades above the 500 Hz source frequency:
+
+```
+fc = 500 * 10^1.5 = 15.81 kHz
+```
+
+- Far enough above 500 Hz that the 500 Hz signal is barely attenuated or phase shifted
+- Still low enough to roll off high-frequency noise before the ADC
+
+### Resistor values (from gain selection)
+
+| Ref | Value | Notes |
+|---|---|---|
+| R19 | 100 kΩ | Feedback |
+| R20 | 82 kΩ | Vis input |
+| R22 | 68 kΩ | Vvs input |
+| R23 | 100 kΩ | To Vref |
+| R4 / R8 | 270 kΩ / 15 kΩ | Voltage divider driving Vvs |
+
+The divider has a Thevenin resistance that adds in series with R22:
+
+```
+R_th     = R4 || R8 = 14.21 kΩ
+R22_eff  = R22 + R_th = 68k + 14.21k = 82.21 kΩ  ≈ R20
+```
+
+So the matching conditions must use **R22_eff**, not R22:
+
+```
+R23/R22_eff = 100/82.21 = 1.216   ≈   R19/R20 = 1.2195
+```
+
+### C14 (feedback capacitor)
+
+```
+C14 = 1 / (2*pi*R19*fc)
+    = 1 / (2*pi * 100k * 15.81k)
+    = 100.7 pF   ->  100 pF
+```
+
+Resulting cutoff:
+
+```
+fc = 1 / (2*pi * 100k * 100p) = 15.92 kHz   (1.50 decades above 500 Hz)
+```
+
+### C16 (non-inverting capacitor)
+
+From the matching condition R22_eff*C16 = R20*C14:
+
+```
+C16 = R20*C14 / R22_eff
+    = 82k * 100p / 82.21k
+    = 99.7 pF   ->  100 pF
+```
+
+So **C16 = C14 = 100 pF**. This works because R22_eff ≈ R20 and R23 = R19.
+
+### Effect at 500 Hz
+
+```
+|H|/H0  = 1 / sqrt(1 + (500/15.92k)^2) = 0.9995   (-0.004 dB, 0.05% gain error)
+angle   = -atan(500/15.92k)            = -1.80 deg
+```
+
+Across the 490–510 Hz source tolerance:
+
+| f | Gain error | Phase |
+|---|---|---|
+| 490 Hz | 0.047% | -1.76° |
+| 500 Hz | 0.049% | -1.80° |
+| 510 Hz | 0.051% | -1.84° |
+
+The gain error is negligible compared with the ±5% accuracy spec.
+
+### Matching the current channel (U4B)
+
+The current amplifier uses the same topology: R11 || C9 feedback, with R12 and C10 at V+. It should use the **same fc**, so both channels have the same phase lag at 500 Hz. Otherwise the phase difference shows up directly as a power factor error.
+
+```
+C9 = 1 / (2*pi * R11 * fc)
+   = 1 / (2*pi * 33k * 15.81k)
+   = 305 pF   ->  300 pF
+
+fc = 1 / (2*pi * 33k * 300p) = 16.08 kHz
+```
+
+R12 = R11 and R10 = R9 (no divider in this path), so **C10 = C9 = 300 pF**.
+
+| Channel | R_f | C_f | fc | Phase at 500 Hz |
+|---|---|---|---|---|
+| Voltage (U5B) | 100 kΩ | 100 pF | 15.92 kHz | -1.80° |
+| Current (U4B) | 33 kΩ | 300 pF | 16.08 kHz | -1.78° |
+
+- Phase mismatch between the channels is about 0.02°, so the power/PF error is negligible
+- If 300 pF is unavailable, 330 pF gives fc = 14.6 kHz (-1.96°), a 0.16° mismatch, which is still negligible
+
+### Capacitor type
+
+- Use **C0G/NP0** ceramics: stable with temperature and voltage, typically ±5%
+- C14/C16 and C9/C10 mismatch only affects common-mode rejection near and above fc, not at 500 Hz
+
+### Trade-off: anti-aliasing
+
+A single pole at 15.9 kHz gives little attenuation near the ADC Nyquist frequency:
+
+| f | Attenuation |
+|---|---|
+| 5 kHz (Nyquist at 10 kHz sampling) | -0.41 dB |
+| 10 kHz | -1.44 dB |
+| 159 kHz | -20 dB |
+
+- The cutoff prioritises minimal gain and phase error at 500 Hz over strong anti-aliasing
+- The output RC (R21, C30) adds a second pole and extra filtering, which is not included here
+
+### Summary
+
+| Component | Value |
+|---|---|
+| C14 | 100 pF |
+| C16 | 100 pF |
+| C9 | 300 pF |
+| C10 | 300 pF |
+| fc (voltage) | 15.92 kHz |
+| fc (current) | 16.08 kHz |
