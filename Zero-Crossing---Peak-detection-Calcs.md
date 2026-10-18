@@ -175,28 +175,6 @@ C18 discharges towards **0 V**, not Vref, so the 1.65 V offset is included in th
 
 The current waveform is already sampled for RMS and power calculation, so peak current is calculated from those samples. The hardware peak detector is not used for measurement.
 
-### Why not the maximum sample
-
-```
-ADC rate = 10 kHz, shared between 2 channels → 5 kHz per channel
-Samples per 500 Hz cycle = 10  → one every 36°
-Worst-case sample position = 18° from true peak
-
-Error = 1 − cos(18°) = 4.9%
-```
-
-- This would use nearly the whole ±5% budget
-
-### Method used
-
-```
-I_pk = √2 × I_rms
-```
-
-- I_rms is already calculated (sum of squares) for the power measurement
-- Exact for a sinusoidal current, which applies here since the load is linear (RL)
-- Averaging over many cycles suppresses noise
-- **Cross-check:** the 500 Hz ±2% source is not synchronised to the ADC, so sample phases drift from cycle to cycle. The maximum sample over many cycles converges to the true peak
 
 # Summary
 
