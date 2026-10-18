@@ -1,10 +1,13 @@
+# ACTIVE AND PASSIVE FILTER CALCULATIONS
+-Thomas Shaw
 ## Overview
 
-**Purpose:** Subtract the two input signals (Vvs and Vis), apply gain, and low-pass filter the result before measurement. Find the frequency response (Bode plot) and choose component values.
+**Purpose:** Subtract the two sensed signals (Vvs and Vis), apply gain, and low-pass filter the result before the ADC. Derive the frequency response and choose component values for the active filter and the passive RC output filter.
 
 - **Input:** 500 Hz source signals, Vis (inverting) and Vvs (non-inverting)
-- **Output:** filtered difference signal, offset by the 1.65 V reference
-- **Supply:** 5 V and GND (U5B)
+- **Output:** filtered difference signal centred on the 1.65 V reference
+- **Supply:** 5 V and GND (U4B, U5B)
+- **Target cutoff:** 1.5 decades above 500 Hz → 15.81 kHz
 
 ## Circuit
 
@@ -17,6 +20,7 @@
 | R23, C16 | Divider and filter at the non-inverting input |
 | Vref | 1.65 V reference at the bottom of R23 |
 | D7, D9 | Input clamp diodes |
+| R21, C30 | Passive RC output filter to ADC |
 
 **Assumptions**
 
@@ -25,7 +29,9 @@
 - Vref is DC only. By superposition it only sets the output offset, so set Vref = 0 for the Bode plot
 - Notation: w = 2*pi*f, and j is the imaginary unit
 
-## Initial: General transfer function
+# Active Filter (Difference Amplifier)
+
+## General transfer function
 
 ### Step 1: Non-inverting node
 
@@ -242,7 +248,7 @@ Across the 490–510 Hz source tolerance:
 
 The gain error is negligible compared with the ±5% accuracy spec.
 
-### Matching the current channel (U4B)
+### Current channel (U4B)
 
 The current amplifier uses the same topology: R11 || C9 feedback, with R12 and C10 at V+. It should use the **same fc**, so both channels have the same phase lag at 500 Hz. Otherwise the phase difference shows up directly as a power factor error.
 
@@ -269,26 +275,95 @@ R12 = R11 and R10 = R9 (no divider in this path), so **C10 = C9 = 300 pF**.
 - Use **C0G/NP0** ceramics: stable with temperature and voltage, typically ±5%
 - C14/C16 and C9/C10 mismatch only affects common-mode rejection near and above fc, not at 500 Hz
 
-### Trade-off: anti-aliasing
+# Passive RC Output Filter
 
-A single pole at 15.9 kHz gives little attenuation near the ADC Nyquist frequency:
+## Values
 
-| f | Attenuation |
+| Ref | Value | Channel |
+|---|---|---|
+| R13 | 1 kΩ | Current (Vim) |
+| C11 | 10 nF | Current (Vim) |
+| R21 | 1 kΩ | Voltage (Vvm) |
+| C30 | 10 nF | Voltage (Vvm) |
+
+```
+fc = 1 / (2*pi*R*C)
+   = 1 / (2*pi * 1k * 10n)
+   = 15.92 kHz
+```
+
+## Why fc = 15.92 kHz
+
+- It matches the active filter corner (15.92 kHz voltage, 16.08 kHz current), keeping the design at **1.5 decades above 500 Hz**
+- Both channels get identical RC filters, so they get identical extra phase lag, and the phase difference between V and I is unchanged
+
+## Combined response (active pole + passive pole)
+
+Two real poles at about the same frequency give a 2nd-order low-pass:
+
+```
+H(jw) = H0 / (1 + jw/wc)^2
+
+|H|/H0  = 1 / (1 + (f/fc)^2)
+angle   = -2*atan(f/fc)
+f_-3dB  = fc * sqrt(sqrt(2) - 1) = 0.644 * 15.92k = 10.25 kHz
+```
+
+| f | Active only | Active + RC |
+|---|---|---|
+| 500 Hz | -0.004 dB, -1.80° | -0.009 dB, -3.60° |
+| 5 kHz (ADC Nyquist at 10 kHz) | -0.41 dB | -0.82 dB |
+| 10 kHz | -1.44 dB | -2.88 dB |
+| 159 kHz | -20 dB | -40 dB |
+
+- At 500 Hz the gain error is still only **0.1%**, far below the ±5% spec
+- The roll-off above fc doubles to **-40 dB/decade**, which improves noise and anti-aliasing rejection
+- The cutoff prioritises minimal gain and phase error at 500 Hz over strong anti-aliasing near Nyquist
+
+## Phase matching between channels
+
+| Channel | Active pole | RC pole | Total at 500 Hz |
+|---|---|---|---|
+| Voltage | -1.80° | -1.80° | -3.60° |
+| Current | -1.78° | -1.80° | -3.58° |
+
+- Mismatch is about 0.02°, so the effect on the calculated power is negligible
+- With ±5% capacitor tolerance, the worst-case extra mismatch is about 0.09°. That is about a 0.12% power error at PF = 0.8
+
+## Why 1 kΩ
+
+- **ADC source impedance:** The ATmega328PB datasheet recommends an analogue source impedance of 10 kΩ or less. 1 kΩ is well within this, so the sample-and-hold capacitor charges fully
+- **Op-amp stability:** The resistor isolates the TLC082 output from the 10 nF capacitor. Driving a large capacitive load directly can make an op-amp ring or oscillate
+- **Fault current limiting:** If the op-amp output goes above AREF or to the 5 V rail, 1 kΩ limits current into the ADC pin's protection diodes to a few mA
+- **Light load on the op-amp:** At 500 Hz, X_C = 1/(2*pi*500*10n) = 31.8 kΩ, so the op-amp sources only about 44 µA peak
+
+## Why 10 nF
+
+- **Sets fc with a standard value:** 1 kΩ and 10 nF are both common values and give exactly 15.92 kHz
+- **Charge reservoir for the ADC:** The ADC sample-and-hold capacitor is about 14 pF. When the multiplexer switches between channels, it shares charge with C11/C30:
+
+```
+dV = dV_channels * C_SH / (C + C_SH)
+   = 2.8 V * 14p / 10.014n
+   = 3.9 mV (worst case, about 1 LSB)
+```
+
+- The 10 nF capacitor is about 700 times larger than the sample-and-hold capacitor, so the kickback is at most about 1 LSB and recovers through R with τ = R*C = 10 µs
+- Use **C0G/NP0** for stable capacitance and close matching between channels
+
+# Summary
+
+| Component | Value | Purpose |
+|---|---|---|
+| C14, C16 | 100 pF | Voltage channel active pole (15.92 kHz) |
+| C9, C10 | 300 pF | Current channel active pole (16.08 kHz) |
+| R13, R21 | 1 kΩ | Passive RC output filter |
+| C11, C30 | 10 nF | Passive RC output filter (15.92 kHz) |
+
+| Parameter | Value |
 |---|---|
-| 5 kHz (Nyquist at 10 kHz sampling) | -0.41 dB |
-| 10 kHz | -1.44 dB |
-| 159 kHz | -20 dB |
-
-- The cutoff prioritises minimal gain and phase error at 500 Hz over strong anti-aliasing
-- The output RC (R21, C30) adds a second pole and extra filtering, which is not included here
-
-### Summary
-
-| Component | Value |
-|---|---|
-| C14 | 100 pF |
-| C16 | 100 pF |
-| C9 | 300 pF |
-| C10 | 300 pF |
-| fc (voltage) | 15.92 kHz |
-| fc (current) | 16.08 kHz |
+| Combined -3 dB | 10.25 kHz |
+| Roll-off | -40 dB/decade |
+| Gain error at 500 Hz | 0.1% |
+| Phase at 500 Hz | -3.6° (same on both channels) |
+| Channel phase mismatch | ~0.02° |
