@@ -152,4 +152,18 @@
 | Sensing | 0.5 Ω shunt | 270k / 15k divider (k = 0.05263) |
 | Amplifier gain | 3.3 V/V | 1.2195 V/V |
 | Overall gain | 1.65 V/A | 0.0641 V/V |
-| Active filter fc
+| Active filter fc | 16.08 kHz | 15.92 kHz |
+| Output RC fc | 15.92 kHz | 15.92 kHz |
+| Combined −3 dB | ~10.25 kHz | ~10.25 kHz |
+| Phase at 500 Hz | −3.58° | −3.60° |
+| Worst-case output range | 0.29–3.01 V | 0.26–3.04 V |
+| ADC window | 0.25–3.05 V | 0.25–3.05 V |
+
+### Detection
+
+| Parameter | Value |
+|---|---|
+| Zero-crossing hysteresis | 106 mV |
+| Rising / falling threshold | 1.688 V / 1.582 V |
+| Peak current method | √2 × I_rms (firmware) |
+| MCU clock | 16 MHz ÷ 8 = 2 MHz |
