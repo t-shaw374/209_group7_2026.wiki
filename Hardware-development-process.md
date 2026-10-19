@@ -144,56 +144,114 @@ Measured with a portable multimeter, so readings are approximate.
 | U1 (LM2596), V1, V2 (LM1117) | Power stage testing |
 | U4, U5, U8 (TLC082) | Signal conditioning testing |
 | U2 (ATmega328PB), Y1 | Microcontroller testing |
-| U7 (TXS0108E) | Tested after everything else |
+| U7 (TXS0108E) | Not yet tested |
 
 # Assembly Stages
 
-The board was assembled and tested incrementally. Each block was powered and checked before the next was soldered, so any fault could be traced to the most recently added section.
+The board was assembled and tested incrementally. Each block was powered and checked before the next was soldered, so any fault could be traced to the most recently added section. The order follows the signal and power flow: each stage only depends on stages already verified.
 
-## Stage 1: Power stage
+| Stage | Block | Depends on |
+|---|---|---|
+| 1 | 7 V buck converter | AC source |
+| 2 | 5 V and 3.3 V regulators | 7 V rail |
+| 3 | Offset (Vref) generation | 3.3 V rail |
+| 4 | ATmega328PB and support circuitry | 5 V rail |
+| 5 | Voltage divider and shunts | AC source |
+| 6 | Op-amp amplifiers | 5 V rail, Vref, divider and shunts |
+| 7 | Output RC filters | Op-amp outputs |
+| 8 | Active filter capacitors | Op-amp amplifiers |
+| 9 | Zero crossing and peak detection | Filtered Vvm and Vim |
+| 10 | TXS0108E level shifter | 5 V and 3.3 V rails, MCU |
 
-![PCB after buck and regulators](images/pcb_stage1_power.png)
+## Stage 1: 7 V buck converter
 
-**Soldered:** rectifier, current limiting resistors, bulk capacitors, LM2596 buck converter, LM1117-5.0 and LM1117-3.3 regulators
+**Soldered:** rectifier (CR1), current limiting resistors (R2, R3, R18), bulk capacitors (C2, C32, C4), LM2596 buck converter, feedback (R1, R5, C1), inductor (L1), catch diode (CR2), output capacitors (C5, C6), reverse-polarity diode (D2), power LED (R24, D4)
 
 **Tested before continuing:**
-- 7 V, 5 V and 3.3 V rails present and smooth
-- Rails stable under 100 Ω and 17 Ω loads (see Power Stage Testing)
+- 7 V present on TP5 and power LED lit
+- 7 V rail smooth at 12.8 Vrms and 13.9 Vrms, under no load, 100 Ω and 17 Ω (see Power Stage Testing)
 
-## Stage 2: Offset generation, microcontroller and headers
+## Stage 2: 5 V and 3.3 V regulators
 
-![PCB with offset, ATmega and headers](images/pcb_stage2_mcu.png)
+<img src="URL" alt="PCB after buck and regulators" width="600" />
 
-**Soldered:** Vref divider and buffer, ATmega328PB, crystal, reset circuit, decoupling, ISP / display / ESP32 headers
+**Soldered:** LM1117-5.0 (V1), LM1117-3.3 (V2), input and output capacitors (C19, C20, C34, C35)
+
+**Tested before continuing:**
+- 5 V rail under light, 100 Ω and 17 Ω loads
+- 3.3 V rail under light load
+
+## Stage 3: Offset (Vref) generation
+
+**Soldered:** divider (R25, R26), C15, C17, Vref buffer (U8B)
+
+**Tested before continuing:**
+- Vref ≈ 1.65 V on TP2, with no oscillation (C33 left unfitted)
+
+## Stage 4: ATmega328PB and support circuitry
+
+<img src="URL" alt="PCB with offset, ATmega and headers" width="600" />
+
+**Soldered:** ATmega328PB, crystal (Y1, C21, C22), reset circuit (R28, C31), MCU decoupling (C23, C24, C25), headers
 
 **Tested before continuing:**
 - MCU programmed through the ISP header
 - LED flash and pin toggle (see Microcontroller Testing)
 - OLED display over I²C (see OLED Display Testing)
 
-## Stage 3: Op-amps, without filter capacitors
+## Stage 5: Voltage divider and shunts
 
-![PCB after op-amps, no filter](images/pcb_stage3_opamps.png)
-
-**Soldered:** TLC082 op-amps, gain resistors, input clamps
-
-**Why without the filters:** the amplifier gain was verified first on its own. Then any change seen after adding the filters could be attributed to the filters alone.
-
-## Stage 4: Filter capacitors
-
-![PCB with filter capacitors](images/pcb_stage4_filters.png)
-
-**Soldered:** active filter capacitors (C9, C10, C14, C16) and output RC filters (R13/C11, R21/C30)
+**Soldered:** shunt resistors (R6, R7), voltage divider (R4, R8)
 
 **Tested before continuing:**
-- Voltage gain unchanged at 500 Hz
+- Vis (TP3) and Vvs (TP4) present on the scope, proportional to the load current and source voltage
+- Checking the sensed signals first meant any later fault could be isolated to the amplifiers
+
+## Stage 6: Op-amp amplifiers (no filters)
+
+<img src="URL" alt="PCB after op-amps, no filter" width="600" />
+
+**Soldered:** U4 and U5 (TLC082), current amplifier resistors (R9–R12), voltage amplifier resistors (R19, R20, R22, R23), input clamps (D7, D9, D10, D11), op-amp decoupling
+
+**Tested before continuing:**
+- Voltage gain matches the design (see Voltage Channel Gain)
+- Current gain matches the design (photos lost)
+
+**Why without the filters:** the amplifier gain was verified first on its own, so any change seen after adding the filters could be attributed to the filters alone.
+
+## Stage 7: Output RC filters
+
+**Soldered:** R13 / C11 (current channel), R21 / C30 (voltage channel)
+
+**Tested before continuing:**
+- Gain at 500 Hz unchanged
+- No visible phase shift added (expected ~1.8°, ~10 µs)
+
+## Stage 8: Active filter capacitors
+
+<img src="URL" alt="PCB with filter capacitors" width="600" />
+
+**Soldered:** C9, C10 (current channel), C14, C16 (voltage channel)
+
+**Tested before continuing:**
+- Gain at 500 Hz unchanged
 - No visible phase difference introduced (see Filter Phase)
 
-## Stage 5: Final board
+**Why the filters were added in two steps:** adding the passive RC first, then the active filter, meant each pole could be checked separately. If a phase or gain problem appeared, it could be traced to one filter rather than both.
 
-![Final PCB](images/pcb_stage5_final.png)
+## Stage 9: Zero crossing and peak detection
 
-**Soldered:** remaining components (zero crossing, peak detector, ESP32 level shifter)
+**Soldered:** zero crossing (U5A buffer, R16, R17, U8A Schmitt trigger), peak detector (U4A, D5, C18, R27). C13 not fitted.
+
+**Why after the filters:** both circuits take their input from the filtered outputs (Vvm and Vim), so these had to be verified first.
+
+## Stage 10: TXS0108E level shifter
+
+<img src="URL" alt="Final PCB" width="600" />
+
+**Soldered:** TXS0108E (U7), decoupling (C7, C8)
+
+**Why last:** it is only needed for ESP32 communication, which does not affect the measurement chain.
 
 # Power Stage Testing
 
@@ -217,19 +275,19 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ### 12.8 Vrms
 
-![7V rail, 12.8 Vrms, no load](images/7v_12v8_noload.png)
+<img src="URL" alt="7V rail, 12.8 Vrms, no load" width="600" />
 
-![7V rail, 12.8 Vrms, 100 Ω load](images/7v_12v8_100r.png)
+<img src="URL" alt="7V rail, 12.8 Vrms, 100 Ω load" width="600" />
 
-![7V rail, 12.8 Vrms, 17 Ω load](images/7v_12v8_17r.png)
+<img src="URL" alt="7V rail, 12.8 Vrms, 17 Ω load" width="600" />
 
 ### 13.9 Vrms
 
-![7V rail, 13.9 Vrms, no load](images/7v_13v9_noload.png)
+<img src="URL" alt="7V rail, 13.9 Vrms, no load" width="600" />
 
-![7V rail, 13.9 Vrms, 100 Ω load](images/7v_13v9_100r.png)
+<img src="URL" alt="7V rail, 13.9 Vrms, 100 Ω load" width="600" />
 
-![7V rail, 13.9 Vrms, 17 Ω load](images/7v_13v9_17r.png)
+<img src="URL" alt="7V rail, 13.9 Vrms, 17 Ω load" width="600" />
 
 **Result:**
 - The 7 V rail is smooth at both source voltages and all three loads
@@ -238,11 +296,11 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ## 5 V rail
 
-![5V rail, light load](images/5v_light.png)
+<img src="URL" alt="5V rail, light load" width="600" />
 
-![5V rail, 100 Ω load](images/5v_100r.png)
+<img src="URL" alt="5V rail, 100 Ω load" width="600" />
 
-![5V rail, 17 Ω load](images/5v_17r.png)
+<img src="URL" alt="5V rail, 17 Ω load" width="600" />
 
 **Result:**
 - The 5 V rail stays smooth from light load up to 294 mA
@@ -250,7 +308,7 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ## 3.3 V rail
 
-![3.3V rail, light load](images/3v3_light.png)
+<img src="URL" alt="3.3V rail, light load" width="600" />
 
 **Result:**
 - The 3.3 V reference rail is smooth under its normal light load (AREF and the Vref divider)
@@ -260,22 +318,79 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ## LED flash
 
-![ATmega328PB flashing LED](images/mcu_led.png)
+<img src="URL" alt="ATmega328PB flashing LED" width="600" />
 
 - Confirms the ATmega328PB is powered, programmed through the ISP header, and running code
 
 ## Pin toggle
 
-![ATmega328PB pin toggling on oscilloscope](images/mcu_toggle.png)
+<img src="URL" alt="ATmega328PB pin toggling on oscilloscope" width="600" />
 
 - Confirms the I/O pins drive full logic levels (0 V to 5 V)
 - The toggle frequency confirms the clock configuration (16 MHz crystal ÷ 8 = 2 MHz system clock)
 
 # OLED Display Testing
 
-![OLED display test](images/oled_test.png)
+<img src="URL" alt="OLED display test" width="600" />
 
 - Confirms I²C communication between the MCU and the display
 - Confirms the screen module's on-board pull-ups work without R14/R15 fitted
 
 # Signal Conditioning Testing
+
+## Voltage channel gain
+
+<img src="URL" alt="Voltage channel gain" width="600" />
+
+Expected overall gain from source to Vvm:
+
+```
+Vvm(pk) = 0.0641 × √2 × V_rms      (centred on 1.65 V)
+```
+
+| Source | Source peak | Expected Vvm amplitude | Expected Vvm range |
+|---|---|---|---|
+| 12.8 Vrms | 18.10 V | 1.160 V | 0.49–2.81 V |
+| 13.9 Vrms | 19.66 V | 1.260 V | 0.39–2.91 V |
+
+**Result:** TBD (fill in the measured amplitude from the photo)
+
+## Current channel gain
+
+- Photos of this test were lost
+- To be re-tested, with the expected values from the gain selection page:
+
+```
+Vim(pk) = 1.65 V/A × I_pk      (centred on 1.65 V)
+```
+
+## Filter phase
+
+<img src="URL" alt="Filter phase comparison" width="600" />
+
+- Expected phase lag at 500 Hz: about 3.6° (active filter + output RC), which is only ~20 µs
+- At typical scope timebases this is a tiny fraction of a division, so it is not visible
+- **Result:** no visible phase difference was introduced by the filters, as designed. The 15.9 kHz cutoff, 1.5 decades above 500 Hz, keeps the phase shift negligible
+
+# Tests Not Yet Recorded
+
+| Test | Test point | What to capture |
+|---|---|---|
+| Current channel gain | TP3 (Vis), TP9 (Vim) | Both on screen, at a known load and source voltage |
+| Vref | TP2 | DC level, plus a measured 3.3 V for the ratio |
+| Zero crossing | TP10 (Vvm), TP8 (VvmCZ) | Overlaid, to show switching thresholds and hysteresis |
+| 15.4 Vrms source | TP5 (7 V) | Rail at the top of the input range, with 17 Ω load |
+| Toggle frequency | MCU pin | Scope frequency measurement, to confirm the 2 MHz clock |
+| Level shifter (U7) | ESP32 header | UART / SPI signals on both the 5 V and 3.3 V sides |
+
+### Current gain test loads
+
+The load on P2 must stay within the 7.5 VA spec, or Vim exceeds its ±1.4 V design swing and clips. Expected values for resistive loads (including the 0.5 Ω shunt):
+
+| Source | Load on P2 | I_pk | Expected Vim amplitude | Expected Vim range |
+|---|---|---|---|---|
+| 13.9 Vrms | 100 Ω | 0.196 A | 0.32 V | 1.33–1.97 V |
+| 13.9 Vrms | 33 Ω | 0.587 A | 0.97 V | 0.68–2.62 V |
+| 12.6 Vrms | 17 Ω + 4 mH (case 1) | 0.842 A | 1.36 V | 0.29–3.01 V |
+
+- A purely resistive 17 Ω at 13.9 Vrms (~11 VA) is over the 7.5 VA spec. It would give I_pk ≈ 1.12 A, so Vim would try to reach ±1.85 V and clip
