@@ -173,9 +173,7 @@ The board was assembled and tested incrementally. Each block was powered and che
 
 ## Stage 2: 5 V and 3.3 V regulators
 
-> **[PHOTO: PCB aft
-<img width="3024" height="4032" alt="IMG_0916" src="https://github.com/user-attachments/assets/a2638595-f7b4-43c7-bd1c-ee2fe50ededa" />
-er buck, 5 V and 3.3 V regulators]**
+<img src="https://github.com/user-attachments/assets/a2638595-f7b4-43c7-bd1c-ee2fe50ededa" alt="PCB after buck, 5 V and 3.3 V regulators" width="600" />
 
 **Soldered:** LM1117-5.0 (V1), LM1117-3.3 (V2), input and output capacitors (C19, C20, C34, C35)
 
@@ -185,17 +183,16 @@ er buck, 5 V and 3.3 V regulators]**
 
 ## Stage 3: Offset (Vref) generation
 
+<img src="https://github.com/user-attachments/assets/ce5a9dbf-9bd6-4273-8762-3a8baa1b3eee" alt="PCB with offset generation" width="600" />
+
 **Soldered:** divider (R25, R26), C15, C17, Vref buffer (U8B)
-<img width="3024" height="4032" alt="IMG_0920" src="https://github.com/user-attachments/assets/ce5a9dbf-9bd6-4273-8762-3a8baa1b3eee" />
 
 **Tested before continuing:**
 - Vref ≈ 1.65 V on TP2, with no oscillation (C33 left unfitted)
 
 ## Stage 4: ATmega328PB and support circuitry
 
-> **[PHOTO: PCB with
-<img width="3024" height="4032" alt="IMG_0920" src="https://github.com/user-attachments/assets/36092514-119d-4672-8c35-580c6f814472" />
- offset, ATmega and headers soldered]**
+<img src="https://github.com/user-attachments/assets/36092514-119d-4672-8c35-580c6f814472" alt="PCB with offset, ATmega and headers soldered" width="600" />
 
 **Soldered:** ATmega328PB, crystal (Y1, C21, C22), reset circuit (R28, C31), MCU decoupling (C23, C24, C25), headers
 
@@ -214,8 +211,7 @@ er buck, 5 V and 3.3 V regulators]**
 
 ## Stage 6: Op-amp amplifiers (no filters)
 
-> **[PHOTO: PCB after op-amps, no filter]**
-<img width="3024" height="4032" alt="IMG_0942" src="https://github.com/user-attachments/assets/ef17d454-3814-40f3-b4d1-e8181f8fbf2a" />
+<img src="https://github.com/user-attachments/assets/ef17d454-3814-40f3-b4d1-e8181f8fbf2a" alt="PCB after op-amps, no filter" width="600" />
 
 **Soldered:** U4 and U5 (TLC082), current amplifier resistors (R9–R12), voltage amplifier resistors (R19, R20, R22, R23), input clamps (D7, D9, D10, D11), op-amp decoupling
 
@@ -235,8 +231,7 @@ er buck, 5 V and 3.3 V regulators]**
 
 ## Stage 8: Active filter capacitors
 
-> **[PHOTO: PCB with filter capacitors]**
-<img width="3024" height="4032" alt="IMG_0954" src="https://github.com/user-attachments/assets/2ff61875-4c93-49a0-b664-3d45c6a38a3a" />
+<img src="https://github.com/user-attachments/assets/2ff61875-4c93-49a0-b664-3d45c6a38a3a" alt="PCB with filter capacitors" width="600" />
 
 **Soldered:** C9, C10 (current channel), C14, C16 (voltage channel)
 
@@ -282,28 +277,31 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ### 12.8 Vrms
 
+**No load**
 
+<img src="https://github.com/user-attachments/assets/e57797ac-4e59-4d64-938b-7b550bb49741" alt="7 V rail, 12.8 Vrms, no load" width="600" />
 
-> **[PHOTO: 7 V rail, 12.8 Vrms, no load]**
-<img width="4032" height="3024" alt="IMG_0910" src="https://github.com/user-attachments/assets/e57797ac-4e59-4d64-938b-7b550bb49741" />
+**100 Ω load**
 
-> **[PHOTO: 7 V rail, 12.8 Vrms, 100 Ω load]**
-<img width="4032" height="3024" alt="IMG_0912" src="https://github.com/user-attachments/assets/70ab1a9b-4eb4-46c1-aea2-7d3ace595c97" />
+<img src="https://github.com/user-attachments/assets/70ab1a9b-4eb4-46c1-aea2-7d3ace595c97" alt="7 V rail, 12.8 Vrms, 100 Ω load" width="600" />
 
-> **[PHOTO: 7 V rail, 12.8 Vrms, 17 Ω load]**
-<img width="4032" height="3024" alt="IMG_0914" src="https://github.com/user-attachments/assets/f420ee65-0d32-44dc-8a60-a88a8fa01089" />
+**17 Ω load**
+
+<img src="https://github.com/user-attachments/assets/f420ee65-0d32-44dc-8a60-a88a8fa01089" alt="7 V rail, 12.8 Vrms, 17 Ω load" width="600" />
 
 ### 13.9 Vrms
 
-> **[PHOTO: 7 V rail, 13.9 Vrms, no load]**
-<img width="4032" height="3024" alt="IMG_0911" src="https://github.com/user-attachments/assets/e297ad29-5721-4b38-80f6-43bdfbb5fdc2" />
+**No load**
 
-> **[PHOTO: 7 V rail, 13.9 Vrms, 100 Ω load]**
-<img width="4032" height="3024" alt="IMG_0913" src="https://github.com/user-attachments/assets/de5da78d-b2b2-4470-aece-5e3feb054fea" />
+<img src="https://github.com/user-attachments/assets/e297ad29-5721-4b38-80f6-43bdfbb5fdc2" alt="7 V rail, 13.9 Vrms, no load" width="600" />
 
-> **[PHOTO: 7 V rail, 13.9 Vrms, 17 Ω load]**
-<img width="4032" height="3024" alt="IMG_0915" src="https://github.com/user-attachments/assets/c856dceb-7ab7-42cc-9ace-2f05b8100d4c" />
+**100 Ω load**
 
+<img src="https://github.com/user-attachments/assets/de5da78d-b2b2-4470-aece-5e3feb054fea" alt="7 V rail, 13.9 Vrms, 100 Ω load" width="600" />
+
+**17 Ω load**
+
+<img src="https://github.com/user-attachments/assets/c856dceb-7ab7-42cc-9ace-2f05b8100d4c" alt="7 V rail, 13.9 Vrms, 17 Ω load" width="600" />
 
 **Result:**
 - The 7 V rail is smooth at both source voltages and all three loads
@@ -312,20 +310,21 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ## 5 V rail
 
-> **[PHOTO: 5 V rail, 100 Ω load]**
-<img width="4032" height="3024" alt="IMG_0918" src="https://github.com/user-attachments/assets/258a487c-4973-49f4-8f94-25e72bc1ab81" />
+**100 Ω load**
 
-> **[PHOTO: 5 V rail, 17 Ω load]**
-<img width="4032" height="3024" alt="IMG_0919" src="https://github.com/user-attachments/assets/ba1b52f4-395b-4699-b6bb-db8628292efd" />
+<img src="https://github.com/user-attachments/assets/258a487c-4973-49f4-8f94-25e72bc1ab81" alt="5 V rail, 100 Ω load" width="600" />
+
+**17 Ω load**
+
+<img src="https://github.com/user-attachments/assets/ba1b52f4-395b-4699-b6bb-db8628292efd" alt="5 V rail, 17 Ω load" width="600" />
 
 **Result:**
-- The 5 V rail stays smooth from light load up to 294 mA
+- The 5 V rail stays smooth from 50 mA up to 294 mA
 - At 294 mA the LM1117-5.0 dissipates about (7 − 5) × 0.294 ≈ 0.59 W. It continued to regulate with no sign of thermal shutdown
 
 ## 3.3 V rail
 
-> **[PHOTO: 3.3 V rail, light load]**
-<img width="4032" height="3024" alt="IMG_0917" src="https://github.com/user-attachments/assets/48b241e7-bc2b-4ee5-a3ef-3dab378336d0" />
+<img src="https://github.com/user-attachments/assets/48b241e7-bc2b-4ee5-a3ef-3dab378336d0" alt="3.3 V rail, light load" width="600" />
 
 **Result:**
 - The 3.3 V reference rail is smooth under its normal light load (AREF and the Vref divider)
@@ -341,25 +340,22 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ## LED flash
 
-> **[PHOTO: ATmega328PB flashing LED]**
-<img width="3024" height="4032" alt="IMG_0921" src="https://github.com/user-attachments/assets/1dd3749c-e732-4690-b722-5991ed307c32" />
+<img src="https://github.com/user-attachments/assets/1dd3749c-e732-4690-b722-5991ed307c32" alt="ATmega328PB flashing LED" width="600" />
 
 - Confirms the ATmega328PB is powered, programmed through the ISP header, and running code
 
 ## Pin toggle
 
-> **[PHOTO: Pin toggling on oscilloscope]**
+<img src="https://github.com/user-attachments/assets/6b33de23-6155-4ec4-9866-1a98d4c53a33" alt="Pin toggling on oscilloscope" width="600" />
 
 > **[PHOTO TO TAKE: Pin toggle with scope frequency measurement shown]**
-<img width="4032" height="3024" alt="IMG_0922" src="https://github.com/user-attachments/assets/6b33de23-6155-4ec4-9866-1a98d4c53a33" />
 
 - Confirms the I/O pins drive full logic levels (0 V to 5 V)
 - The toggle frequency confirms the clock configuration (16 MHz crystal ÷ 8 = 2 MHz system clock)
 
 # OLED Display Testing
 
-> **[PHOTO: OLED display test]**
-<img width="4032" height="3024" alt="IMG_0925" src="https://github.com/user-attachments/assets/09a983d2-402e-42db-99c4-20808c6517de" />
+<img src="https://github.com/user-attachments/assets/09a983d2-402e-42db-99c4-20808c6517de" alt="OLED display test" width="600" />
 
 - Confirms I²C communication between the MCU and the display
 - Confirms the screen module's on-board pull-ups work without R14/R15 fitted
@@ -368,8 +364,7 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ## Voltage channel gain
 
-> **[PHOTO: Voltage channel gain]**
-<img width="3024" height="4032" alt="IMG_0935" src="https://github.com/user-attachments/assets/7659c137-43f9-411d-ba3f-dd280f18fd81" />
+<img src="https://github.com/user-attachments/assets/7659c137-43f9-411d-ba3f-dd280f18fd81" alt="Voltage channel gain" width="600" />
 
 The source is not a perfect sine wave, so its peak cannot be calculated from the RMS value. The expected output is calculated from the **measured source peak** instead:
 
@@ -414,14 +409,17 @@ Overall:        1.65 V/A  (0.5 Ω shunt × 3.3)
 
 ## Filter phase
 
-> **[PHOTO: Filter phase comparison, no phase difference]**
-<img width="4032" height="3024" alt="IMG_0952" src="https://github.com/user-attachments/assets/9067d038-d9d6-4c8a-8649-a5a07d978790" />
-<img width="4032" height="3024" alt="IMG_0953" src="https://github.com/user-attachments/assets/fbd3f1ce-cbcf-4eb3-ba4b-d9776bca8580" />
+**Voltage channel**
 
+<img src="https://github.com/user-attachments/assets/9067d038-d9d6-4c8a-8649-a5a07d978790" alt="Voltage channel filter phase" width="600" />
+
+**Current channel**
+
+<img src="https://github.com/user-attachments/assets/fbd3f1ce-cbcf-4eb3-ba4b-d9776bca8580" alt="Current channel filter phase" width="600" />
 
 - Expected phase lag at 500 Hz: about 3.6° (active filter + output RC), which is only ~20 µs
 - At typical scope timebases this is a tiny fraction of a division, so it is not visible
-- **Result:** no visible phase difference was introduced by the filters, as designed. The 15.9 kHz cutoff, 1.5 decades above 500 Hz, keeps the phase shift negligible
+- **Result:** no visible phase difference was introduced by the filters on either channel, as designed. The 15.9 kHz cutoff, 1.5 decades above 500 Hz, keeps the phase shift negligible
 
 # Zero Crossing Testing
 
