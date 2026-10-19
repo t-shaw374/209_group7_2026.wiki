@@ -173,7 +173,7 @@ The board was assembled and tested incrementally. Each block was powered and che
 
 ## Stage 2: 5 V and 3.3 V regulators
 
-<img src="URL" alt="PCB after buck and regulators" width="600" />
+> **[PHOTO: PCB after buck, 5 V and 3.3 V regulators]**
 
 **Soldered:** LM1117-5.0 (V1), LM1117-3.3 (V2), input and output capacitors (C19, C20, C34, C35)
 
@@ -190,7 +190,7 @@ The board was assembled and tested incrementally. Each block was powered and che
 
 ## Stage 4: ATmega328PB and support circuitry
 
-<img src="URL" alt="PCB with offset, ATmega and headers" width="600" />
+> **[PHOTO: PCB with offset, ATmega and headers soldered]**
 
 **Soldered:** ATmega328PB, crystal (Y1, C21, C22), reset circuit (R28, C31), MCU decoupling (C23, C24, C25), headers
 
@@ -209,7 +209,7 @@ The board was assembled and tested incrementally. Each block was powered and che
 
 ## Stage 6: Op-amp amplifiers (no filters)
 
-<img src="URL" alt="PCB after op-amps, no filter" width="600" />
+> **[PHOTO: PCB after op-amps, no filter]**
 
 **Soldered:** U4 and U5 (TLC082), current amplifier resistors (R9–R12), voltage amplifier resistors (R19, R20, R22, R23), input clamps (D7, D9, D10, D11), op-amp decoupling
 
@@ -229,7 +229,7 @@ The board was assembled and tested incrementally. Each block was powered and che
 
 ## Stage 8: Active filter capacitors
 
-<img src="URL" alt="PCB with filter capacitors" width="600" />
+> **[PHOTO: PCB with filter capacitors]**
 
 **Soldered:** C9, C10 (current channel), C14, C16 (voltage channel)
 
@@ -247,7 +247,7 @@ The board was assembled and tested incrementally. Each block was powered and che
 
 ## Stage 10: TXS0108E level shifter
 
-<img src="URL" alt="Final PCB" width="600" />
+> **[PHOTO: Final PCB]**
 
 **Soldered:** TXS0108E (U7), decoupling (C7, C8)
 
@@ -275,19 +275,28 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ### 12.8 Vrms
 
-<img src="URL" alt="7V rail, 12.8 Vrms, no load" width="600" />
 
-<img src="URL" alt="7V rail, 12.8 Vrms, 100 Ω load" width="600" />
 
-<img src="URL" alt="7V rail, 12.8 Vrms, 17 Ω load" width="600" />
+> **[PHOTO: 7 V rail, 12.8 Vrms, no load]**
+<img width="4032" height="3024" alt="IMG_0910" src="https://github.com/user-attachments/assets/e57797ac-4e59-4d64-938b-7b550bb49741" />
+
+> **[PHOTO: 7 V rail, 12.8 Vrms, 100 Ω load]**
+<img width="4032" height="3024" alt="IMG_0912" src="https://github.com/user-attachments/assets/70ab1a9b-4eb4-46c1-aea2-7d3ace595c97" />
+
+> **[PHOTO: 7 V rail, 12.8 Vrms, 17 Ω load]**
+<img width="4032" height="3024" alt="IMG_0914" src="https://github.com/user-attachments/assets/f420ee65-0d32-44dc-8a60-a88a8fa01089" />
 
 ### 13.9 Vrms
 
-<img src="URL" alt="7V rail, 13.9 Vrms, no load" width="600" />
+> **[PHOTO: 7 V rail, 13.9 Vrms, no load]**
+<img width="4032" height="3024" alt="IMG_0911" src="https://github.com/user-attachments/assets/e297ad29-5721-4b38-80f6-43bdfbb5fdc2" />
 
-<img src="URL" alt="7V rail, 13.9 Vrms, 100 Ω load" width="600" />
+> **[PHOTO: 7 V rail, 13.9 Vrms, 100 Ω load]**
+<img width="4032" height="3024" alt="IMG_0913" src="https://github.com/user-attachments/assets/de5da78d-b2b2-4470-aece-5e3feb054fea" />
 
-<img src="URL" alt="7V rail, 13.9 Vrms, 17 Ω load" width="600" />
+> **[PHOTO: 7 V rail, 13.9 Vrms, 17 Ω load]**
+<img width="4032" height="3024" alt="IMG_0915" src="https://github.com/user-attachments/assets/c856dceb-7ab7-42cc-9ace-2f05b8100d4c" />
+
 
 **Result:**
 - The 7 V rail is smooth at both source voltages and all three loads
@@ -296,11 +305,11 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ## 5 V rail
 
-<img src="URL" alt="5V rail, light load" width="600" />
+> **[PHOTO: 5 V rail, 100 Ω load]**
+<img width="4032" height="3024" alt="IMG_0918" src="https://github.com/user-attachments/assets/258a487c-4973-49f4-8f94-25e72bc1ab81" />
 
-<img src="URL" alt="5V rail, 100 Ω load" width="600" />
-
-<img src="URL" alt="5V rail, 17 Ω load" width="600" />
+> **[PHOTO: 5 V rail, 17 Ω load]**
+<img width="4032" height="3024" alt="IMG_0919" src="https://github.com/user-attachments/assets/ba1b52f4-395b-4699-b6bb-db8628292efd" />
 
 **Result:**
 - The 5 V rail stays smooth from light load up to 294 mA
@@ -308,30 +317,42 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ## 3.3 V rail
 
-<img src="URL" alt="3.3V rail, light load" width="600" />
+> **[PHOTO: 3.3 V rail, light load]**
+<img width="4032" height="3024" alt="IMG_0917" src="https://github.com/user-attachments/assets/48b241e7-bc2b-4ee5-a3ef-3dab378336d0" />
 
 **Result:**
 - The 3.3 V reference rail is smooth under its normal light load (AREF and the Vref divider)
 - This rail is only ever lightly loaded by design, so a heavy-load test was not needed
 
+## Vref
+
+> **[PHOTO TO TAKE: Vref on TP2, with 3.3 V rail measurement]**
+
+**Result:** TBD (Vref and the ratio Vref / V_3.3V, expected 0.500)
+
 # Microcontroller Testing
 
 ## LED flash
 
-<img src="URL" alt="ATmega328PB flashing LED" width="600" />
+> **[PHOTO: ATmega328PB flashing LED]**
+<img width="3024" height="4032" alt="IMG_0921" src="https://github.com/user-attachments/assets/1dd3749c-e732-4690-b722-5991ed307c32" />
 
 - Confirms the ATmega328PB is powered, programmed through the ISP header, and running code
 
 ## Pin toggle
 
-<img src="URL" alt="ATmega328PB pin toggling on oscilloscope" width="600" />
+> **[PHOTO: Pin toggling on oscilloscope]**
+<img width="4032" height="3024" alt="IMG_0922" src="https://github.com/user-attachments/assets/6b33de23-6155-4ec4-9866-1a98d4c53a33" />
+
+> **[PHOTO TO TAKE: Pin toggle with scope frequency measurement shown]**
 
 - Confirms the I/O pins drive full logic levels (0 V to 5 V)
 - The toggle frequency confirms the clock configuration (16 MHz crystal ÷ 8 = 2 MHz system clock)
 
 # OLED Display Testing
 
-<img src="URL" alt="OLED display test" width="600" />
+> **[PHOTO: OLED display test]**
+<img width="4032" height="3024" alt="IMG_0925" src="https://github.com/user-attachments/assets/09a983d2-402e-42db-99c4-20808c6517de" />
 
 - Confirms I²C communication between the MCU and the display
 - Confirms the screen module's on-board pull-ups work without R14/R15 fitted
@@ -340,57 +361,72 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ## Voltage channel gain
 
-<img src="URL" alt="Voltage channel gain" width="600" />
+> **[PHOTO: Voltage channel gain]**
 
-Expected overall gain from source to Vvm:
+The source is not a perfect sine wave, so its peak cannot be calculated from the RMS value. The expected output is calculated from the **measured source peak** instead:
 
 ```
-Vvm(pk) = 0.0641 × √2 × V_rms      (centred on 1.65 V)
+Vvm(pk) = 0.0641 × V_source(pk)      (centred on 1.65 V)
+
+Measured gain = Vvm(pk) / V_source(pk)      (design: 0.0641 V/V)
 ```
 
-| Source | Source peak | Expected Vvm amplitude | Expected Vvm range |
-|---|---|---|---|
-| 12.8 Vrms | 18.10 V | 1.160 V | 0.49–2.81 V |
-| 13.9 Vrms | 19.66 V | 1.260 V | 0.39–2.91 V |
+| Source (Vrms) | Measured source peak | Expected Vvm amplitude | Measured Vvm amplitude | Measured gain |
+|---|---|---|---|---|
+| 12.8 Vrms | TBD | 0.0641 × V_pk | TBD | TBD |
+| 13.9 Vrms | TBD | 0.0641 × V_pk | TBD | TBD |
 
-**Result:** TBD (fill in the measured amplitude from the photo)
+- Measure the source peak and Vvm peak from the same scope capture, using the Vmax/Vmin readouts
+- Comparing peak to peak (or comparing the waveform shapes) tests the gain without assuming a sine wave
+- Any distortion on the source should appear scaled down but with the same shape on Vvm, which also confirms the filters are not distorting it
 
 ## Current channel gain
 
-- Photos of this test were lost
-- To be re-tested, with the expected values from the gain selection page:
+> **[PHOTO TO TAKE: Vis (TP3) and Vim (TP9) together, with load and source voltage noted]**
+
+- Original photos of this test were lost, so it is to be re-tested
+- The cleanest test is to measure **Vis** directly (the shunt voltage), so no assumption about the source waveform is needed:
 
 ```
-Vim(pk) = 1.65 V/A × I_pk      (centred on 1.65 V)
+Vim(pk) − 1.65 V = 3.3 × Vis(pk)
+
+Measured gain = (Vim(pk) − Vref) / Vis(pk)      (design: 3.3 V/V)
+Overall:        1.65 V/A  (0.5 Ω shunt × 3.3)
 ```
+
+| Load on P2 | Measured Vis (pk) | Expected Vim amplitude (3.3 × Vis) | Measured Vim amplitude | Measured gain |
+|---|---|---|---|---|
+| 100 Ω | TBD | TBD | TBD | TBD |
+| 33 Ω | TBD | TBD | TBD | TBD |
+
+- Keep the load within the 7.5 VA spec. Above that, Vim exceeds its ±1.4 V design swing and clips (e.g. a purely resistive 17 Ω at ~14 Vrms is ~11 VA)
+- As a rough guide, Vis(pk) ≈ V_source(pk) × 0.5 / (R_load + 0.5) for a resistive load
+
+**Result:** TBD
 
 ## Filter phase
 
-<img src="URL" alt="Filter phase comparison" width="600" />
+> **[PHOTO: Filter phase comparison, no phase difference]**
 
 - Expected phase lag at 500 Hz: about 3.6° (active filter + output RC), which is only ~20 µs
 - At typical scope timebases this is a tiny fraction of a division, so it is not visible
 - **Result:** no visible phase difference was introduced by the filters, as designed. The 15.9 kHz cutoff, 1.5 decades above 500 Hz, keeps the phase shift negligible
 
-# Tests Not Yet Recorded
+# Zero Crossing Testing
 
-| Test | Test point | What to capture |
+> **[PHOTO TO TAKE: Vvm (TP10) and VvmCZ (TP8) overlaid]**
+
+| Test | Expected | Measured |
 |---|---|---|
-| Current channel gain | TP3 (Vis), TP9 (Vim) | Both on screen, at a known load and source voltage |
-| Vref | TP2 | DC level, plus a measured 3.3 V for the ratio |
-| Zero crossing | TP10 (Vvm), TP8 (VvmCZ) | Overlaid, to show switching thresholds and hysteresis |
-| 15.4 Vrms source | TP5 (7 V) | Rail at the top of the input range, with 17 Ω load |
-| Toggle frequency | MCU pin | Scope frequency measurement, to confirm the 2 MHz clock |
-| Level shifter (U7) | ESP32 header | UART / SPI signals on both the 5 V and 3.3 V sides |
+| VvmCZ waveform | 500 Hz square wave | TBD |
+| High level | ≈ 4.3 V | TBD |
+| Low level | ≈ 0.18 V | TBD |
+| Rising threshold (on Vvm) | ≈ 1.688 V | TBD |
+| Falling threshold (on Vvm) | ≈ 1.582 V | TBD |
+| Chatter at transitions | None | TBD |
 
-### Current gain test loads
+# Level Shifter Testing
 
-The load on P2 must stay within the 7.5 VA spec, or Vim exceeds its ±1.4 V design swing and clips. Expected values for resistive loads (including the 0.5 Ω shunt):
+> **[PHOTO TO TAKE: ESP32 UART/SPI signal on both the 5 V and 3.3 V sides of U7]**
 
-| Source | Load on P2 | I_pk | Expected Vim amplitude | Expected Vim range |
-|---|---|---|---|---|
-| 13.9 Vrms | 100 Ω | 0.196 A | 0.32 V | 1.33–1.97 V |
-| 13.9 Vrms | 33 Ω | 0.587 A | 0.97 V | 0.68–2.62 V |
-| 12.6 Vrms | 17 Ω + 4 mH (case 1) | 0.842 A | 1.36 V | 0.29–3.01 V |
-
-- A purely resistive 17 Ω at 13.9 Vrms (~11 VA) is over the 7.5 VA spec. It would give I_pk ≈ 1.12 A, so Vim would try to reach ±1.85 V and clip
+**Result:** TBD
