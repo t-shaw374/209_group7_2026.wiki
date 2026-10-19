@@ -173,7 +173,9 @@ The board was assembled and tested incrementally. Each block was powered and che
 
 ## Stage 2: 5 V and 3.3 V regulators
 
-> **[PHOTO: PCB after buck, 5 V and 3.3 V regulators]**
+> **[PHOTO: PCB aft
+<img width="3024" height="4032" alt="IMG_0916" src="https://github.com/user-attachments/assets/a2638595-f7b4-43c7-bd1c-ee2fe50ededa" />
+er buck, 5 V and 3.3 V regulators]**
 
 **Soldered:** LM1117-5.0 (V1), LM1117-3.3 (V2), input and output capacitors (C19, C20, C34, C35)
 
@@ -184,13 +186,16 @@ The board was assembled and tested incrementally. Each block was powered and che
 ## Stage 3: Offset (Vref) generation
 
 **Soldered:** divider (R25, R26), C15, C17, Vref buffer (U8B)
+<img width="3024" height="4032" alt="IMG_0920" src="https://github.com/user-attachments/assets/ce5a9dbf-9bd6-4273-8762-3a8baa1b3eee" />
 
 **Tested before continuing:**
 - Vref ≈ 1.65 V on TP2, with no oscillation (C33 left unfitted)
 
 ## Stage 4: ATmega328PB and support circuitry
 
-> **[PHOTO: PCB with offset, ATmega and headers soldered]**
+> **[PHOTO: PCB with
+<img width="3024" height="4032" alt="IMG_0920" src="https://github.com/user-attachments/assets/36092514-119d-4672-8c35-580c6f814472" />
+ offset, ATmega and headers soldered]**
 
 **Soldered:** ATmega328PB, crystal (Y1, C21, C22), reset circuit (R28, C31), MCU decoupling (C23, C24, C25), headers
 
@@ -210,6 +215,7 @@ The board was assembled and tested incrementally. Each block was powered and che
 ## Stage 6: Op-amp amplifiers (no filters)
 
 > **[PHOTO: PCB after op-amps, no filter]**
+<img width="3024" height="4032" alt="IMG_0942" src="https://github.com/user-attachments/assets/ef17d454-3814-40f3-b4d1-e8181f8fbf2a" />
 
 **Soldered:** U4 and U5 (TLC082), current amplifier resistors (R9–R12), voltage amplifier resistors (R19, R20, R22, R23), input clamps (D7, D9, D10, D11), op-amp decoupling
 
@@ -230,6 +236,7 @@ The board was assembled and tested incrementally. Each block was powered and che
 ## Stage 8: Active filter capacitors
 
 > **[PHOTO: PCB with filter capacitors]**
+<img width="3024" height="4032" alt="IMG_0954" src="https://github.com/user-attachments/assets/2ff61875-4c93-49a0-b664-3d45c6a38a3a" />
 
 **Soldered:** C9, C10 (current channel), C14, C16 (voltage channel)
 
@@ -342,9 +349,9 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 ## Pin toggle
 
 > **[PHOTO: Pin toggling on oscilloscope]**
-<img width="4032" height="3024" alt="IMG_0922" src="https://github.com/user-attachments/assets/6b33de23-6155-4ec4-9866-1a98d4c53a33" />
 
 > **[PHOTO TO TAKE: Pin toggle with scope frequency measurement shown]**
+<img width="4032" height="3024" alt="IMG_0922" src="https://github.com/user-attachments/assets/6b33de23-6155-4ec4-9866-1a98d4c53a33" />
 
 - Confirms the I/O pins drive full logic levels (0 V to 5 V)
 - The toggle frequency confirms the clock configuration (16 MHz crystal ÷ 8 = 2 MHz system clock)
@@ -362,6 +369,7 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 ## Voltage channel gain
 
 > **[PHOTO: Voltage channel gain]**
+<img width="3024" height="4032" alt="IMG_0935" src="https://github.com/user-attachments/assets/7659c137-43f9-411d-ba3f-dd280f18fd81" />
 
 The source is not a perfect sine wave, so its peak cannot be calculated from the RMS value. The expected output is calculated from the **measured source peak** instead:
 
@@ -407,6 +415,9 @@ Overall:        1.65 V/A  (0.5 Ω shunt × 3.3)
 ## Filter phase
 
 > **[PHOTO: Filter phase comparison, no phase difference]**
+<img width="4032" height="3024" alt="IMG_0952" src="https://github.com/user-attachments/assets/9067d038-d9d6-4c8a-8649-a5a07d978790" />
+<img width="4032" height="3024" alt="IMG_0953" src="https://github.com/user-attachments/assets/fbd3f1ce-cbcf-4eb3-ba4b-d9776bca8580" />
+
 
 - Expected phase lag at 500 Hz: about 3.6° (active filter + output RC), which is only ~20 µs
 - At typical scope timebases this is a tiny fraction of a division, so it is not visible
