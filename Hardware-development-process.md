@@ -144,7 +144,7 @@ Measured with a portable multimeter, so readings are approximate.
 | U1 (LM2596), V1, V2 (LM1117) | Power stage testing |
 | U4, U5, U8 (TLC082) | Signal conditioning testing |
 | U2 (ATmega328PB), Y1 | Microcontroller testing |
-| U7 (TXS0108E) | Not yet tested |
+| U7 (TXS0108E) | Tested after everything else |
 
 # Assembly Stages
 
