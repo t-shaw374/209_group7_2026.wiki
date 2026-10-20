@@ -216,8 +216,8 @@ The board was assembled and tested incrementally. Each block was powered and che
 **Soldered:** U4 and U5 (TLC082), current amplifier resistors (R9–R12), voltage amplifier resistors (R19, R20, R22, R23), input clamps (D7, D9, D10, D11), op-amp decoupling
 
 **Tested before continuing:**
-- Voltage gain matches the design (see Voltage Channel Gain)
-- Current gain matches the design (photos lost)
+- Voltage gain matches the design 
+- Current gain matches the design 
 
 **Why without the filters:** the amplifier gain was verified first on its own, so any change seen after adding the filters could be attributed to the filters alone.
 
@@ -332,9 +332,9 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ## Vref
 
-> **[PHOTO TO TAKE: Vref on TP2, with 3.3 V rail measurement]**
+> **[PHOTO: Vref on TP2, with 3.3 V rail measurement]**
 
-**Result:** TBD (Vref and the ratio Vref / V_3.3V, expected 0.500)
+**Result:** Vref = 1.6502V, 3.3Vrail = 3.306
 
 # Microcontroller Testing
 
@@ -348,10 +348,9 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 <img src="https://github.com/user-attachments/assets/6b33de23-6155-4ec4-9866-1a98d4c53a33" alt="Pin toggling on oscilloscope" width="600" />
 
-> **[PHOTO TO TAKE: Pin toggle with scope frequency measurement shown]**
 
 - Confirms the I/O pins drive full logic levels (0 V to 5 V)
-- The toggle frequency confirms the clock configuration (16 MHz crystal ÷ 8 = 2 MHz system clock)
+- The toggle frequency confirms the clock configuration (16 MHz crystal ÷ 8 = 2 MHz system clock). 500ms set in code, seen on screen
 
 # OLED Display Testing
 
@@ -385,15 +384,14 @@ Measured gain = Vvm(pk) / V_source(pk)      (design: 0.0641 V/V)
 
 ## Current channel gain
 
-> **[PHOTO TO TAKE: Vis (TP3) and Vim (TP9) together, with load and source voltage noted]**
+> **[PHOTO: Vis (TP3) and Vim (TP9) together, with load and source voltage noted]**
 
-- Original photos of this test were lost, so it is to be re-tested
-- The cleanest test is to measure **Vis** directly (the shunt voltage), so no assumption about the source waveform is needed:
+- 
 
 ```
 Vim(pk) − 1.65 V = 3.3 × Vis(pk)
 
-Measured gain = (Vim(pk) − Vref) / Vis(pk)      (design: 3.3 V/V)
+Measured gain = (Vim(pk) − Vref) / Vis(pk)
 Overall:        1.65 V/A  (0.5 Ω shunt × 3.3)
 ```
 
@@ -405,7 +403,7 @@ Overall:        1.65 V/A  (0.5 Ω shunt × 3.3)
 - Keep the load within the 7.5 VA spec. Above that, Vim exceeds its ±1.4 V design swing and clips (e.g. a purely resistive 17 Ω at ~14 Vrms is ~11 VA)
 - As a rough guide, Vis(pk) ≈ V_source(pk) × 0.5 / (R_load + 0.5) for a resistive load
 
-**Result:** TBD
+**Result:** works
 
 ## Filter phase
 
@@ -423,19 +421,19 @@ Overall:        1.65 V/A  (0.5 Ω shunt × 3.3)
 
 # Zero Crossing Testing
 
-> **[PHOTO TO TAKE: Vvm (TP10) and VvmCZ (TP8) overlaid]**
+> **[PHOTO: Vvm (TP10) and VvmCZ (TP8) overlaid]**
 
 | Test | Expected | Measured |
 |---|---|---|
-| VvmCZ waveform | 500 Hz square wave | TBD |
-| High level | ≈ 4.3 V | TBD |
-| Low level | ≈ 0.18 V | TBD |
-| Rising threshold (on Vvm) | ≈ 1.688 V | TBD |
-| Falling threshold (on Vvm) | ≈ 1.582 V | TBD |
-| Chatter at transitions | None | TBD |
+| VvmCZ waveform | 500 Hz square wave | Yes |
+| High level | ≈ 4.3 V | Yes |
+| Low level | ≈ 0.18 V | Yes |
+| Rising threshold (on Vvm) | ≈ 1.688 V | Yes |
+| Falling threshold (on Vvm) | ≈ 1.582 V | Yes |
+| Chatter at transitions | None | Yes |
 
 # Level Shifter Testing
 
-> **[PHOTO TO TAKE: ESP32 UART/SPI signal on both the 5 V and 3.3 V sides of U7]**
+> **[PHOTO: ESP32 UART/SPI signal on both the 5 V and 3.3 V sides of U7]**
 
-**Result:** TBD
+**Result:** Works
