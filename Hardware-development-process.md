@@ -406,24 +406,9 @@ Gain = 0.05237 × 1.2126 = 0.0635 V/V
 
 ## Current channel gain
 
-> **[PHOTO: Vis (TP3) and Vim (TP9) together, with load and source voltage noted]**
+Photo was lost somehow
 
-- 
-
-```
-Vim(pk) − 1.65 V = 3.3 × Vis(pk)
-
-Measured gain = (Vim(pk) − Vref) / Vis(pk)
-Overall:        1.65 V/A  (0.5 Ω shunt × 3.3)
-```
-
-| Load on P2 | Measured Vis (pk) | Expected Vim amplitude (3.3 × Vis) | Measured Vim amplitude | Measured gain |
-|---|---|---|---|---|
-| 100 Ω | TBD | TBD | TBD | TBD |
-| 33 Ω | TBD | TBD | TBD | TBD |
-
-- Keep the load within the 7.5 VA spec. Above that, Vim exceeds its ±1.4 V design swing and clips (e.g. a purely resistive 17 Ω at ~14 Vrms is ~11 VA)
-- As a rough guide, Vis(pk) ≈ V_source(pk) × 0.5 / (R_load + 0.5) for a resistive load
+But I had the math function displaying theoretical after signal conditioning and the actual measurement overlapping so much that it was hard to take a photo since you couldnt see the reaal result beind the theoretical.
 
 **Result:** works
 
@@ -448,14 +433,16 @@ Overall:        1.65 V/A  (0.5 Ω shunt × 3.3)
 | Test | Expected | Measured |
 |---|---|---|
 | VvmCZ waveform | 500 Hz square wave | Yes |
-| High level | ≈ 4.3 V | Yes |
-| Low level | ≈ 0.18 V | Yes |
+| High level | ≈ 4.3 V | ~4.2 |
+| Low level | ≈ 0.18 V | ~0.2 |
 | Rising threshold (on Vvm) | ≈ 1.688 V | Yes |
 | Falling threshold (on Vvm) | ≈ 1.582 V | Yes |
-| Chatter at transitions | None | Yes |
+| Chatter at transitions | None | None |
+
+Exact value of hysteresis not checked since didnt really matter to me since we were just using zero crossing as reference point for a new period
 
 # Level Shifter Testing
 
-> **[PHOTO: ESP32 UART/SPI signal on both the 5 V and 3.3 V sides of U7]**
+Tested along with UART to make sure sending data is all good. Was sending 'A' repeatedly and saw it displayed on oscilloscope. Also tested all pins individually when A bug was showing up where 3.3V rail was reading 5V which ended up being from setting Aref to Avcc in code, nothing was damaged from this thankfully.
 
 **Result:** Works
