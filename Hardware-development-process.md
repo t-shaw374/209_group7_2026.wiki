@@ -249,7 +249,6 @@ The board was assembled and tested incrementally. Each block was powered and che
 
 ## Stage 10: TXS0108E level shifter
 
-> **[PHOTO: Final PCB]**
 
 **Soldered:** TXS0108E (U7), decoupling (C7, C8)
 
@@ -428,7 +427,6 @@ But I had the math function displaying theoretical after signal conditioning and
 
 # Zero Crossing Testing
 
-> **[PHOTO: Vvm (TP10) and VvmCZ (TP8) overlaid]**
 
 | Test | Expected | Measured |
 |---|---|---|
