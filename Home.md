@@ -25,11 +25,6 @@ Jacob Wrack
 
 ## 📝 Pages
 
-- [Logbook - Student 1](./Logbook-‐-Student-1)
-- [Logbook - Student 2](./Logbook-‐-Student-2)
-- [Logbook - Student 3](./Logbook-‐-Student-3)
-- [Logbook - Student 4](./Logbook-‐-Student-4)
-- [Meeting Agendas and Minutes](./meeting-agendas-and-minutes)
-- [New Ideas](./new-ideas)
 
 - [[7V Buck stage calculations]]
+- [[Component-value-summary]]
