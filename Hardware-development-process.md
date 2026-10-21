@@ -332,7 +332,6 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 ## Vref
 
-> **[PHOTO: Vref on TP2, with 3.3 V rail measurement]**
 
 **Result:** Vref = 1.6502V, 3.3Vrail = 3.306
 
@@ -347,7 +346,6 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 ## Pin toggle
 
 <img src="https://github.com/user-attachments/assets/6b33de23-6155-4ec4-9866-1a98d4c53a33" alt="Pin toggling on oscilloscope" width="600" />
-
 
 - Confirms the I/O pins drive full logic levels (0 V to 5 V)
 - The toggle frequency confirms the clock configuration (16 MHz crystal ÷ 8 = 2 MHz system clock). 500ms set in code, seen on screen
@@ -365,22 +363,46 @@ Tested at two source voltages, near the low end and the middle of the 12.6–15.
 
 <img src="https://github.com/user-attachments/assets/7659c137-43f9-411d-ba3f-dd280f18fd81" alt="Voltage channel gain" width="600" />
 
-The source is not a perfect sine wave, so its peak cannot be calculated from the RMS value. The expected output is calculated from the **measured source peak** instead:
+**Green:** source voltage (before gain). **Yellow:** Vvm (after gain).
+
+The source is not a perfect sine wave: its positive and negative peaks are unequal (+17.30 V, −18.23 V). The gain is therefore calculated from **peak-to-peak** values, which needs no assumption about the waveform shape:
 
 ```
-Vvm(pk) = 0.0641 × V_source(pk)      (centred on 1.65 V)
-
-Measured gain = Vvm(pk) / V_source(pk)      (design: 0.0641 V/V)
+Measured gain = Vvm(pp) / V_source(pp)
 ```
 
-| Source (Vrms) | Measured source peak | Expected Vvm amplitude | Measured Vvm amplitude | Measured gain |
+| | Vtop | Vbase | Peak-to-peak | Centre |
 |---|---|---|---|---|
-| 12.8 Vrms | TBD | 0.0641 × V_pk | TBD | TBD |
-| 13.9 Vrms | TBD | 0.0641 × V_pk | TBD | TBD |
+| Source (green) | 17.297 V | −18.228 V | 35.525 V | −0.47 V |
+| Vvm (yellow) | 2.7832 V | 0.5488 V | 2.2344 V | 1.666 V |
 
-- Measure the source peak and Vvm peak from the same scope capture, using the Vmax/Vmin readouts
-- Comparing peak to peak (or comparing the waveform shapes) tests the gain without assuming a sine wave
-- Any distortion on the source should appear scaled down but with the same shape on Vvm, which also confirms the filters are not distorting it
+```
+Measured gain = 2.2344 / 35.525 = 0.0629 V/V
+```
+
+| Gain | Value | Difference from design |
+|---|---|---|
+| Design (nominal values) | 0.0641 V/V | — |
+| Predicted from measured resistors | 0.0635 V/V | −0.9% |
+| Measured | 0.0629 V/V | −1.9% |
+
+**Predicted from measured resistors:**
+
+```
+Divider:  14.9 / (269.6 + 14.9)  = 0.05237
+Amp gain: R19 / R20 = 99.8 / 82.3 = 1.2126
+Gain = 0.05237 × 1.2126 = 0.0635 V/V
+```
+
+- Most of the difference from design comes from the measured divider ratio being 0.5% low and R20 being slightly high
+- The remaining ~1% is within scope probe and measurement accuracy
+- The filters attenuate 500 Hz by only ~0.1%, so they have no significant effect
+- The difference is a fixed scale factor, so it is removed by calibration in firmware
+
+**Other checks:**
+- **Centre:** 1.666 V, matching Vref (~1.65 V)
+- **Range:** 0.55–2.78 V, inside the 0.25–3.05 V ADC window with margin on both sides
+- **Shape:** the source asymmetry (top and bottom peaks unequal) appears on Vvm scaled down, showing the signal chain is not distorting the waveform
 
 ## Current channel gain
 
