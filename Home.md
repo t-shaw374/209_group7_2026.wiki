@@ -25,6 +25,14 @@ Jacob Wrack
 
 ## 📝 Pages
 
+- [SMT Power Delivery Investigations](./SMT-Power-Delivery-Investigations)
+- [7V Buck Stage Calculations](./7V-Buck-stage-calculations)
+- [Voltage Rail Calculations](./Voltage-rail-calculations)
+- [Gain Selection and Signal Conditioning](./Gain-selection-and-signal-conditioning-values)
+- [Filter Calculations](./Filter-calculations)
+- [Zero Crossing and Peak Detection Calculations](./Zero-Crossing-Peak-detection-Calcs)
+- [Support Circuitry Component Selection](./Support-Circuitry-Component-selection)
+- [I2C OLED Display](./I2C-OLED-Display)
+- [Component Value Summary](./Component-value-summary)
+- [Hardware Development Process](./Hardware-development-process)
 
-- [[7V Buck stage calculations]]
-- [[Component-value-summary]]
